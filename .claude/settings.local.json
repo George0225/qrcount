@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//d/ClaudeProject/**)",
+      "Bash(git -C \"D:/ClaudeProject\" log --oneline -5)",
+      "Bash(npx:*)",
+      "Bash(npm install:*)",
+      "Bash(cd:*)",
+      "Bash(npm run:*)",
+      "Bash(git -C \"D:/ClaudeProject/QRCount\" rev-parse --show-toplevel)",
+      "Bash(git:*)"
+    ]
+  }
+}
