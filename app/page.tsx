@@ -41,6 +41,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-sm">
         {/* Header */}
         <div className="text-center mb-8">
+          <img src="/logo.png" alt="Transnovo 健耕" className="h-10 w-auto mx-auto mb-5" />
           <div
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold tracking-widest mb-4"
             style={{

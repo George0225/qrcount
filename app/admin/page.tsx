@@ -38,6 +38,7 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [attendees, setAttendees] = useState<Attendee[] | null>(null)
+  const [deletingId, setDeletingId] = useState<string | null>(null)
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault()
@@ -72,6 +73,23 @@ export default function AdminPage() {
       setAttendees(data.attendees)
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function handleDelete(id: string) {
+    if (!confirm('确定删除这条记录吗？')) return
+    const token = sessionStorage.getItem('admin_token')
+    if (!token) return
+    setDeletingId(id)
+    try {
+      const res = await fetch(`/api/attendees/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      if (!res.ok) { alert('删除失败，请重试'); return }
+      setAttendees((prev) => prev ? prev.filter((a) => a.id !== id) : prev)
+    } finally {
+      setDeletingId(null)
     }
   }
 
@@ -160,6 +178,7 @@ export default function AdminPage() {
                   <th className="py-3 px-4 text-left font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>姓名</th>
                   <th className="py-3 px-4 text-left font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>手机号</th>
                   <th className="py-3 px-4 text-left font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>登记时间</th>
+                  <th className="py-3 px-4 text-left font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>操作</th>
                 </tr>
               </thead>
               <tbody>
@@ -172,6 +191,16 @@ export default function AdminPage() {
                     <td className="py-3.5 px-4 font-medium" style={{ color: '#1A2744' }}>{a.name}</td>
                     <td className="py-3.5 px-4 font-mono" style={{ color: 'rgba(26,39,68,0.6)' }}>{a.phone}</td>
                     <td className="py-3.5 px-4" style={{ color: 'rgba(26,39,68,0.5)' }}>{formatDate(a.created_at)}</td>
+                    <td className="py-3.5 px-4">
+                      <button
+                        onClick={() => handleDelete(a.id)}
+                        disabled={deletingId === a.id}
+                        className="text-xs px-3 py-1.5 rounded-lg disabled:opacity-50"
+                        style={{ color: '#E8174D', border: '1px solid rgba(232,23,77,0.3)', background: 'rgba(232,23,77,0.05)' }}
+                      >
+                        {deletingId === a.id ? '删除中...' : '删除'}
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
