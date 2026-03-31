@@ -6,6 +6,8 @@ interface Attendee {
   id: string
   name: string
   phone: string
+  company: string
+  title: string
   created_at: string
 }
 
@@ -19,9 +21,9 @@ function formatDate(iso: string): string {
 }
 
 function downloadCSV(attendees: Attendee[]) {
-  const header = '序号,姓名,手机号,登记时间'
+  const header = '序号,姓名,单位,职务,手机号,登记时间'
   const rows = attendees.map((a, i) =>
-    `${i + 1},${a.name},${a.phone},${formatDate(a.created_at)}`
+    `${i + 1},${a.name},${a.company},${a.title},${a.phone},${formatDate(a.created_at)}`
   )
   const csv = '\uFEFF' + [header, ...rows].join('\n')
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
@@ -176,6 +178,8 @@ export default function AdminPage() {
                 <tr style={{ borderBottom: '1px solid rgba(26,39,68,0.08)', background: '#F4F6FB' }}>
                   <th className="py-3 px-4 text-left font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>#</th>
                   <th className="py-3 px-4 text-left font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>姓名</th>
+                  <th className="py-3 px-4 text-left font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>单位</th>
+                  <th className="py-3 px-4 text-left font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>职务</th>
                   <th className="py-3 px-4 text-left font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>手机号</th>
                   <th className="py-3 px-4 text-left font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>登记时间</th>
                   <th className="py-3 px-4 text-left font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>操作</th>
@@ -189,6 +193,8 @@ export default function AdminPage() {
                   >
                     <td className="py-3.5 px-4" style={{ color: 'rgba(26,39,68,0.35)' }}>{i + 1}</td>
                     <td className="py-3.5 px-4 font-medium" style={{ color: '#1A2744' }}>{a.name}</td>
+                    <td className="py-3.5 px-4" style={{ color: '#1A2744' }}>{a.company}</td>
+                    <td className="py-3.5 px-4" style={{ color: 'rgba(26,39,68,0.6)' }}>{a.title}</td>
                     <td className="py-3.5 px-4 font-mono" style={{ color: 'rgba(26,39,68,0.6)' }}>{a.phone}</td>
                     <td className="py-3.5 px-4" style={{ color: 'rgba(26,39,68,0.5)' }}>{formatDate(a.created_at)}</td>
                     <td className="py-3.5 px-4">

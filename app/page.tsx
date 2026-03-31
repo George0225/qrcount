@@ -5,6 +5,8 @@ import { useState } from 'react'
 export default function RegisterPage() {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [company, setCompany] = useState('')
+  const [title, setTitle] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
@@ -14,6 +16,7 @@ export default function RegisterPage() {
     setError('')
 
     if (!name.trim()) { setError('请输入姓名'); return }
+    if (!company.trim()) { setError('请输入单位名称'); return }
     if (!/^\d{11}$/.test(phone)) { setError('请输入有效的11位手机号'); return }
 
     setLoading(true)
@@ -21,7 +24,7 @@ export default function RegisterPage() {
       const res = await fetch('/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.trim(), phone }),
+        body: JSON.stringify({ name: name.trim(), phone, company: company.trim(), title: title.trim() }),
       })
       const data = await res.json()
       if (!res.ok) { setError(data.error || '提交失败，请重试'); return }
@@ -96,6 +99,44 @@ export default function RegisterPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="请输入您的姓名"
+                maxLength={50}
+                className="w-full rounded-xl px-4 py-3 text-sm outline-none transition"
+                style={{
+                  background: '#F4F6FB',
+                  border: '1px solid rgba(26,39,68,0.1)',
+                  color: '#1A2744',
+                }}
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>
+                单位名称
+              </label>
+              <input
+                type="text"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder="请输入单位名称"
+                maxLength={100}
+                className="w-full rounded-xl px-4 py-3 text-sm outline-none transition"
+                style={{
+                  background: '#F4F6FB',
+                  border: '1px solid rgba(26,39,68,0.1)',
+                  color: '#1A2744',
+                }}
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-medium" style={{ color: 'rgba(26,39,68,0.5)' }}>
+                职务
+              </label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="请输入您的职务（选填）"
                 maxLength={50}
                 className="w-full rounded-xl px-4 py-3 text-sm outline-none transition"
                 style={{

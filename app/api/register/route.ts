@@ -17,10 +17,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: '请求格式错误' }, { status: 400 })
   }
 
-  const { name, phone } = body as { name?: string; phone?: string }
+  const { name, phone, company, title } = body as { name?: string; phone?: string; company?: string; title?: string }
 
   if (!name || !validateName(name)) {
     return NextResponse.json({ error: '请输入有效的姓名（1-50字符）' }, { status: 400 })
+  }
+
+  if (!company || company.trim().length === 0) {
+    return NextResponse.json({ error: '请输入单位名称' }, { status: 400 })
   }
 
   if (!phone || !validatePhone(phone)) {
@@ -29,7 +33,7 @@ export async function POST(request: NextRequest) {
 
   const { error } = await supabase
     .from('attendees')
-    .insert({ name: name.trim(), phone })
+    .insert({ name: name.trim(), phone, company: company.trim(), title: (title ?? '').trim() })
 
   if (error) {
     console.error('Supabase insert error:', error)
