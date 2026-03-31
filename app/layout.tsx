@@ -14,8 +14,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'CMEF 2025 参会登记 · 健耕医疗',
-  description: '健耕医疗 Transnovo CMEF 2025 参会者信息登记',
+  title: 'CMEF 2026 参会登记 · 健耕医疗',
+  description: '健耕医疗 Transnovo CMEF 2026 参会者信息登记',
 };
 
 export default function RootLayout({

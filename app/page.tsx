@@ -51,7 +51,7 @@ export default function RegisterPage() {
             }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#E8174D] animate-pulse" />
-            CMEF 2025 · 上海
+            CMEF 2026 · 上海
           </div>
           <h1 className="text-2xl font-bold" style={{ color: '#1A2744' }}>
             参会者登记
@@ -77,7 +77,7 @@ export default function RegisterPage() {
             </div>
             <h2 className="text-xl font-semibold mb-2" style={{ color: '#1A2744' }}>登记成功！</h2>
             <p className="text-sm" style={{ color: 'rgba(26,39,68,0.5)' }}>
-              感谢您参与 CMEF 2025<br />期待与您深入交流
+              感谢您参与 CMEF 2026<br />期待与您深入交流
             </p>
           </div>
         ) : (
