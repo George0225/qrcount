@@ -1,10 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
 
-function maskPhone(phone: string): string {
-  return phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2')
-}
-
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get('authorization')
   const token = authHeader?.replace('Bearer ', '')
@@ -23,10 +19,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: '查询失败' }, { status: 500 })
   }
 
-  const attendees = (data ?? []).map((row) => ({
-    ...row,
-    phone: maskPhone(row.phone),
-  }))
+  const attendees = data ?? []
 
   return NextResponse.json({ total: attendees.length, attendees })
 }
